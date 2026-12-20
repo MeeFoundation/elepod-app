@@ -15,7 +15,8 @@ The Offer Matcher writes matched offers to the member's own copy of a pod and sh
 - **Sensitive areas are opt-in.** Health, finances, children, religion, sexuality and the other sensitive areas are each off until the member turns them on. An offer names the areas it reads and appears only once each is on, and no offer is matched against a pod whose category tags fall in an area left off. Matching never leaves the device, but an offer still tells the member what was concluded about them, and that can be unwelcome.
 - **Taking up says what it reveals.** The take-up warning says what the merchant will learn: that the member qualifies, or, for an offer backed by a credential, the fact the credential shows, which the app then presents with nothing else. Only a credential whose holder is the member counts, so a take-up never discloses a verified fact about anyone else.
 - **When offers go.** An offer is removed once its last day passes, once its merchant withdraws it, or when the member removes the matcher from the pod. A copy the member shared stays in their member graph, as their own claim.
-- **Nothing new reaches a pod.** The function's result, the band, the fee and the evidence behind **Why this offer?** stay in the matcher's cache and module tags, so no ontology term is added. This settles elepod-ontologies' two open items on offers: offer lifecycle, and showing why an offer matched.
+- **The member never sees the fee.** The member sees the offer's terms, what they get. What the merchant pays its operator stays between the two, and the app never holds it.
+- **Nothing new reaches a pod.** The function's result, the band and the evidence behind **Why this offer?** stay in the matcher's cache and module tags, so no ontology term is added. This settles elepod-ontologies' two open items on offers: offer lifecycle, and showing why an offer matched.
 
 ## Where it lives
 
