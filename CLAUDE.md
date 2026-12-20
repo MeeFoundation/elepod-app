@@ -14,7 +14,7 @@ Elepod is split across three repos:
 - [`elepod-ontologies`](https://github.com/MeeFoundation/elepod-ontologies): the data model. It is
   public, and is carried here as the `ontologies/` submodule, pinned to a commit.
 - `elepod-app`: this repo.
-- `elepod-ad-network`: the design of matched offers and the merchant-facing Elepod offer network. Its repository is not public.
+- `elepod-offer-network`: the design of matched offers and the merchant-facing Elepod offer network. Its repository is not public.
 
 This repo links *down* to `elepod-ontologies`, and never re-explains it. In a document, a link to
 it is an absolute GitHub link (`https://github.com/MeeFoundation/elepod-ontologies/blob/main/…`),
