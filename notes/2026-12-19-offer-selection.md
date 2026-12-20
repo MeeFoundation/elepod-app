@@ -4,17 +4,19 @@
 
 ## The question
 
-The Offer Matcher writes offers to the member's own copy of a pod and shows them in its secret Offers panel. Which offers, how many, how much the merchant's bid counts, and what can the member do to steer them?
+The Offer Matcher writes matched offers to the member's own copy of a pod and shows them in its secret Offers panel. Which offers, how many, what decides between them, and what can the member do to steer them?
 
 ## What was decided
 
-- **Fit comes first, then the bid.** An offer below a minimum relevance never appears, whatever its merchant bids. Among those that fit, offers rank by bid × the predicted chance the member takes it up, so a higher bid wins more often but cannot buy a slot. The ranking is in elepod-ad-network's [Selection](https://github.com/MeeFoundation/elepod-ad-network/blob/main/README.md#selection), and its reasoning in that repo's `notes/2026-12-19-offer-selection.md`.
-- **A short, stable panel.** Up to three offers per pod, one per merchant, each on only the pod it fits best. An offer stays at least a day unless it expires, is dismissed or is taken up.
-- **The member steers.** **Not interested** removes an offer and teaches the matcher, on the device, to show fewer like it. **Mute merchant** removes a merchant everywhere. **Why this offer?** lists the pod evidence that matched. It is worked out on request and kept nowhere, since it is an inference about the member. The bid is never shown.
-- **Sensitive areas are opt-in.** Health, finances, children, religion, sexuality and the other sensitive areas of the IAB Audience Taxonomy are each off until the member turns them on, and while one is off the matcher draws nothing in it from any pod. Matching never leaves the device, but an offer still tells the member what was concluded about them, and that can be unwelcome.
+- **Only high-value offers, and not advertising.** Matched offers are offers worth a real fee to the merchant and a real benefit to the member, such as a place in a clinical trial, a loan or a trade-in. No one pays to put an offer in front of the member, and showing one is never counted. The design, and why it is not advertising, is in elepod-ad-network's [README.md](https://github.com/MeeFoundation/elepod-ad-network/blob/main/README.md#why-not-advertising), and its reasoning in that repo's dated notes.
+- **Fit alone decides.** Each offer brings its own relevance function, which the matcher runs against the pod on the device. Offers rank by fit, and an offer backed by a credential the member holds fits better than one backed only by what members typed. What the merchant pays never counts. An offer that barely fits never appears.
+- **A short, stable panel.** Up to three offers per pod, one per merchant, each on only the pod it fits best. A shown offer keeps its place until it ends, is dismissed or taken up, or no longer fits. There is no rotation and no frequency cap.
+- **The member steers.** **Not interested** removes an offer for good. **Mute merchant** removes a merchant everywhere. **Why this offer?** lists the pod evidence the offer's function relied on, credentials included. It is worked out on request and kept nowhere, since it is a conclusion about the member.
+- **Sensitive areas are opt-in.** Health, finances, children, religion, sexuality and the other sensitive areas are each off until the member turns them on. An offer names the areas it reads and appears only once each is on, and no offer is matched against a pod whose category tags fall in an area left off. Matching never leaves the device, but an offer still tells the member what was concluded about them, and that can be unwelcome.
+- **Taking up says what it reveals.** The take-up warning says what the merchant will learn: that the member qualifies, or, for an offer backed by a credential, the fact the credential shows, which the app then presents with nothing else. Only a credential whose holder is the member counts, so a take-up never discloses a verified fact about anyone else.
 - **When offers go.** An offer is removed once its last day passes, once its merchant withdraws it, or when the member removes the matcher from the pod. A copy the member shared stays in their member graph, as their own claim.
-- **Nothing new reaches a pod.** The bid, the relevance, the score and the evidence behind **Why this offer?** stay in the matcher's cache and module tags, so no ontology term is added. This settles elepod-ontologies' two open items under *Private advertising*: offer lifecycle, and showing why an offer matched.
+- **Nothing new reaches a pod.** The function's result, the band, the fee and the evidence behind **Why this offer?** stay in the matcher's cache and module tags, so no ontology term is added. This settles elepod-ontologies' two open items under *Private advertising*: offer lifecycle, and showing why an offer matched.
 
 ## Where it lives
 
-app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher): **Which offers appear**, **Steering offers**, **Sensitive areas** and **When offers go**.
+app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher): **Which offers appear**, **Steering offers**, **Sensitive areas**, **When offers go**, **Taking an offer up** and **Take-up reports**.
