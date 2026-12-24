@@ -21,3 +21,11 @@ Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had f
 ### 2. Card and account numbers
 
 Raised 2026-12-15 when government identity numbers were masked ([2026-12-15-masked-identity-numbers.md](2026-12-15-masked-identity-numbers.md)). The fixed list names only a Social Security number, a driver's license number and a passport number. A debit card's number and CVV and a checking account's account and routing numbers still reach the model in full. To decide: whether the CVV counts as a credential and is withheld outright; whether the card and account numbers join the masked list; and whether other numbers that identify a person to an institution (a vehicle's VIN, a marriage license or certificate number, a loyalty program ID) stay unmasked.
+
+## Matched offers
+
+Raised 2026-12-24 when members were given a share of what a merchant pays for a verified take-up (see app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher)).
+
+### 1. Receiving the share
+
+The offer network has yet to decide how an operator pays a member without learning who they are, and when a share is earned (see item 16 of its [open items](https://github.com/MeeFoundation/elepod-offer-network/blob/main/notes/open-items.md)). To decide here, once that is settled: how the member sets up being paid, where the app shows what they have earned, and what it says when a shown share is not paid, for example because the merchant's budget had run out.
